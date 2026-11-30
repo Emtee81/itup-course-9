@@ -46,8 +46,13 @@ const defaultFlags = [
 // repeating a flag (e.g. --tailwind) overrides the default.
 const flags = [...defaultFlags, ...extraFlags];
 
+// Pinned so every session gets the same next/react versions. Sessions share one
+// node_modules, and two React copies break hooks in tests ("Invalid hook call").
+// To upgrade, change this and align every session's package.json.
+const createNextAppVersion = "16.4.6";
+
 console.log(`Scaffolding ${targetDir}...`);
-execSync(`npx --yes create-next-app@latest ${targetDir} ${flags.join(" ")}`, {
+execSync(`npx --yes create-next-app@${createNextAppVersion} ${targetDir} ${flags.join(" ")}`, {
   stdio: "inherit",
 });
 
